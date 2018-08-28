@@ -417,9 +417,9 @@ these two layers.
 An advanced, match-off-host sensor already secures the first layer, as
 the samples and templates are never seen by the OS. The implementations
 for `Enroll` and `Identify` essentially do no processing of data, it is
-control-flow only.
+control-flow only. Currently, only advanced sensors are supported by the protocol.
 
-For basic, match-on-host senors in VSM, the biometric trustlet secures
+<!-- For basic, match-on-host senors in VSM, the biometric trustlet secures
 the templates, which are encrypted to VSM at rest. The remaining gap at
 this layer is raw biometric samples, which must pass through the
 untrusted OS on their way to the matcher. The biometric trustlet and the
@@ -451,12 +451,12 @@ flow.
     1.  Verifies the MAC `m`
     2.  Verifies the nonce, `n`
     3.  Decrypts `sample`, using `iv` for use in `Enroll` and `Identify`
-
+-->
 ## Securing the Interface (Layer Two)
 
-With encrypted samples traveling from sensor to matcher, we now focus on
-securing the WBF \<-\> BU interface. At this layer, an advanced sensor
-is indistinguishable from a basic sensor to the biometric framework.
+With secured samples traveling from sensor to matcher, we now focus on
+securing the WBF \<-\> BU interface. <!-- At this layer, an advanced sensor
+is indistinguishable from a basic sensor to the biometric framework. -->
 
 ### Enrollment
 
@@ -485,9 +485,9 @@ on both hosts.
 3.  Bio Service (normal-world):
     1.  Begins sample collection for the construction of a biometric
         template, until the sensor indicates that enough samples have
-        been collected.
-          - For a basic sensor, these samples will be encrypted as
-            described above.
+        been collected. 
+          <!-- - For a basic sensor, these samples will be encrypted as
+            described above. -->
     2.  After the template has been constructed, the bio service sends
         the enrollment nonce, `n`, to the bio trustlet.
 4.  Bio Trustlet (VSM):
@@ -559,13 +559,13 @@ Credential release for user `s` will be authorized if-and-only-if:
 
 # Windows Biometric Framework Changes
 
-  - New WBDI IOCTLs will be added for the new connection messages and
-    for requesting encrypted fingerprint samples.
-  - Sensor adapter methods will be added for calling the new IOCTLs.
+  - New WBDI IOCTL will be added for the new connection messages. <!-- and
+    for requesting encrypted fingerprint samples. -->
+  - Sensor adapter methods will be added for calling the new IOCTL.
   - Engine adapter methods will be added for for enrolling and
     identifying securely.
-  - A framework up-call will be added to enable an engine adapter to
-    request decryption of a sample.
+ <!-- - A framework up-call will be added to enable an engine adapter to
+    request decryption of a sample. -->
 
 ## Constants
 
@@ -610,7 +610,6 @@ typedef USHORT WINBIO_SCP_FLAGS;
 // Capability: WINBIO_CAPABILITY_SCP_V1
 //
 #define IOCTL_BIOMETRIC_CONNECT_SECURE                  BIO_CTL_CODE(0x00B)
-#define IOCTL_BIOMETRIC_CAPTURE_ENCRYPTED_DATA          BIO_CTL_CODE(0x00C)
 ```
 
 ### `IOCTL_BIOMETRIC_CONNECT_SECURE`
@@ -719,7 +718,7 @@ connection protocol defined in this document.
         The status detail of the I/O operation.
       - SecureConnectionData  
         The output buffer containing the device connection data.
-
+<!--
 ### `IOCTL_BIOMETRIC_CAPTURE_ENCRYPTED_DATA`
 
 A new form of `IOCTL_BIOMETRIC_CAPTURE_DATA` will be added so that we
@@ -786,7 +785,7 @@ can pass in a nonce in addition to the regular
     directly – it will forward the sample to the engine, which may use
     `WbioFrameworkDecrypt`, described below, to decrypt the sample and
     validate the MAC.
-
+-->
 ## Sensor Adapter Methods
 
 ### `SensorAdapterConnectSecure`
@@ -806,7 +805,7 @@ HRESULT WINAPI SensorAdapterConnectSecure(
     Input connection parameters.
   - ConnectionData  
     Connection response data.
-
+<!--
 ### `SensorAdapterStartCaptureEx`
 
 ``` c
@@ -842,13 +841,13 @@ HRESULT WINAPI SensorAdapterStartCaptureEx(
     operation. This structure is created and managed by the sensor
     adapter but is used by the Windows Biometric Framework for
     synchronization.
-
+-->
 ## Engine Adapter Functions
-
+<!--
 Only advanced (match-off-host) sensors will receive these engine adapter
 calls directly. Adapters loaded into VSM will not – for the VSM case,
 the bio trustlet will deal with validating and MACing the identity.
-
+-->
 ### `WINBIO_IDENTITY`
 
 To support the secure identifier that will be used by the new engine
@@ -943,7 +942,7 @@ HRESULT WINAPI EngineAdapterIdentifyFeatureSetAuthenticated(
   - AuthenticationSize  
     The size of the `Authentication`, in bytes. This value is returned
     only if a match is found.
-
+<!--
 ## Framework Methods
 
 ### `WbioFrameworkVsmDecryptSample`
@@ -979,7 +978,7 @@ HRESULT WbioFrameworkVsmDecryptSample(
     The encrypted data, to be decrypted in-place.
   - EncryptedDataSize  
     The size of the encrypted data, in bytes.
-
+-->
 ## INF Changes 
 
 To use the new framework, the device driver must be updated to include a new configuration. Multiple configurations can be defined in the .inf to support normal winbio operations. In the example below, configuration 0 is a normal configuration and configuration 1 supports SDCP.
