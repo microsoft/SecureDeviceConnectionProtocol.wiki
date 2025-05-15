@@ -1107,7 +1107,7 @@ Note: TestSigning MUST be enabled to use these certificate test vectors.
     Levels", [RFC 2119](https://tools.ietf.org/html/rfc2119), March
     1997.
 
-2.  This process has not yet been defined.
+2.  To obtain a SDCP certificate, requestor must follow Micrsoft's defined process. Please reach out to sdcpcertrequest@microsoft.com for guidance. 
 
 3.  T. Pornin, "Deterministic Usage of the Digital Signature Algorithm
     (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
